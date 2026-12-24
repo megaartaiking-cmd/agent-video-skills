@@ -118,6 +118,13 @@ Input: MP4 and anything ffmpeg reads. Output: MP4 (H.264 + AAC).
 **Can I add a skill?**
 Yes — copy `skills/video-trim/` as a template, write a SKILL.md with a clear name, description, workflow, and rules, and open a pull request.
 
+## Troubleshooting
+
+- **`ffmpeg not found`:** install ffmpeg and reopen your terminal so PATH refreshes, then rerun the same command.
+- **Trim starts slightly early or late:** fast cuts can snap to the nearest keyframe; if the exact frame matters, re-encode the clip instead of stream-copying it.
+- **Titles look tiny or off-center on a Short:** run `shorts` first, then `titles` on the vertical output, so the text is sized for the vertical frame instead of the landscape original.
+- **Not sure a command worked:** check the output file's duration and dimensions before sharing — a 9:16 Short should be taller than it is wide.
+
 ## Contributing
 
 Issues and pull requests are welcome. Keep skills small, one job per skill, with a tested command in `tools/clip.py`. Please do not add dependencies — stdlib only.
